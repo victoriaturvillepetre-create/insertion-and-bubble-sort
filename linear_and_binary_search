@@ -1,0 +1,50 @@
+def linear_search(arr, target):
+    print("Linear Search")
+    print("Array:", arr)
+    print("Target:", target, "\n")
+
+    for index, value in enumerate(arr):
+        print(f"Checking index {index}: value = {value}")
+
+        if value == target:
+            print(f"Target found at index {index}")
+            return index
+
+    print("Target not found in the array")
+    return -1
+
+
+def binary_search(arr, target):
+    print("Binary Search")
+    print("Array (must be sorted):", arr)
+    print("Target:", target, "\n")
+
+    left = 0
+    right = len(arr) - 1
+    step = 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        print(f"Step {step}:")
+        print(f"  Left index = {left}")
+        print(f"  Right index = {right}")
+        print(f"  Middle index = {mid}")
+        print(f"  Middle value = {arr[mid]}")
+
+        if arr[mid] == target:
+            print(f"\nTarget found at index {mid}")
+            return mid
+
+        elif target < arr[mid]:
+            print("  Target is smaller → search left half\n")
+            right = mid - 1
+
+        else:
+            print("  Target is larger → search right half\n")
+            left = mid + 1
+
+        step += 1
+
+    print("Target not found in the array")
+    return -1
